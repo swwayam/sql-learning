@@ -1,0 +1,105 @@
+--- Select ----
+
+--- SELECT first_name, last_name, email FROM customer
+
+
+ --- ORDER BY Clause ---
+
+/*
+ SELECT * FROM payment
+ ORDER BY customer_id, amount DESC
+*/
+
+
+-- SELECT * FROM customer
+-- ORDER BY last_name DESC, first_name DESC
+
+
+-- Using Column Number to ORDER BY
+
+-- SELECT first_name, last_name, email FROM customer
+-- ORDER BY 2 DESC, 1 DESC
+
+
+--- SELECT Distinct ---
+
+--- Gets Distinct Values from the table
+--- As long as there are distinct values in both first_name and last_name the row will show up.
+
+-- SELECT DISTINCT 
+-- first_name, last_name
+-- FROM 
+-- actor
+-- ORDER BY
+-- first_name
+
+--- SELECT DISTINCT Challenge ---
+
+-- SELECT DISTINCT 
+-- amount 
+-- FROM 
+-- payment
+-- ORDER BY amount DESC
+
+
+
+---- LIMIT ----
+
+-- Limits number of rows
+
+-- SELECT * FROM rental
+-- ORDER BY rental_date DESC
+-- LIMIT 4
+
+
+--- Count ------
+
+--- Counts number of rows in a given table. Nulls won't be counted.
+
+-- SELECT 
+-- COUNT(*)
+-- FROM actor
+
+-- Count and Distinct
+
+-- SELECT 
+-- COUNT(DISTINCT first_name)
+-- FROM actor
+
+
+--------- Today's Challenges -------------
+
+
+-- Challenge 1 : Create a list of all the distinct districts customers are from
+-- SELECT DISTINCT district FROM address
+
+
+-- Challenge 2 : What is the latest rental date
+
+-- SELECT rental_date 
+-- FROM rental
+-- ORDER BY rental_date DESC
+-- LIMIT 1
+
+
+-- Challenge 3 : How many films does the company have
+
+-- SELECT 
+-- COUNT(film_id)
+-- FROM film
+
+
+-- Challenge 4 : How many distinct last names of the customers are there.
+
+-- SELECT DISTINCT 
+-- COUNT(last_name)
+-- FROM customer
+
+
+
+
+
+
+
+
+
