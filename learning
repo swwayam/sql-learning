@@ -1,3 +1,7 @@
+
+
+
+
 --- Select ----
 
 --- SELECT first_name, last_name, email FROM customer
@@ -96,10 +100,879 @@
 -- FROM customer
 
 
+------ Filtering Basics (WHERE Clause) ----------
+
+-- SELECT 
+-- *
+-- FROM payment
+-- WHERE amount = 10.99
+
+
+
+-- SELECT 
+-- first_name,
+-- last_name
+-- FROM customer
+-- WHERE first_name = 'ADAM'
+
+
+--- WHERE challenge 1 - How many payment were made by the customer with customer_id = 100
+
+-- SELECT 
+-- COUNT(*)
+-- FROM payment
+-- WHERE customer_id = 100
+
+
+--- WHERE challenge 1 - What is the last name of our customer with first name 'ERICA'
+
+-- SELECT first_name, last_name 
+-- FROM customer
+-- WHERE first_name = 'ERICA'
+
+
+-- SELECT * FROM payment
+-- WHERE amount > 10
+-- ORDER BY amount 
+
+
+--- WHERE challenge 2 - The inventory manager asks you how rentals have not been returned yet
+-- SELECT 
+-- COUNT(*)
+-- FROM rental
+-- WHERE return_date is null
+
+--- WHERE challenge 2 - The sales manager asks you how for a list of all the payment_ids with an amount less than or equal to 2$ include payment_id
+
+-- SELECT 
+-- payment_id, amount
+-- FROM payment
+-- WHERE amount <= 2
+
+
+--- WHERE Challenge 3
+
+
+-- SELECT 
+-- *
+-- FROM payment
+-- WHERE (customer_id = 322 OR customer_id = 346 OR customer_id = 354)
+-- AND 
+-- (amount < 2 OR amount > 10)
+-- ORDER BY customer_id ASC, amount DESC
+
+
+--- WHERE challenge 4
+
+-- SELECT 
+-- COUNT(*)
+-- FROM payment
+-- WHERE (payment_date BETWEEN '2020-01-26' AND '2020-01-27 23:59') AND (amount BETWEEN 1.99 AND 3.99)
+
+
+--- IN Operator
+
+-- SELECT * FROM customer 
+-- WHERE customer_id IN (123,232,321)
+
+
+--- WHERE challenge 5
+
+-- SELECT 
+-- customer_id, amount
+-- FROM payment 
+-- WHERE (customer_id IN (12,25,67,93,124,234)) AND (payment_date BETWEEN '2020-01-01' AND '2020-01-31 23:59') 
+-- AND (amount IN (4.99, 7.99, 9.99))
+
+
+--- LIKE Operator
+
+--- Used to filter by matching against a pattern
+--- Use wildcards: _ any signle character
+--- Use wildcards: % any sequence of characters
+--- LIKE is case sensitive 
+--- ILIKE is case-insensitive
+
+----- Example 1 ----
+
+-- SELECT *
+-- FROM actor
+-- WHERE first_name LIKE 'A%'
+
+----- Example 2 ----
+
+-- SELECT * FROM film
+-- WHERE description LIKE '%Drama%'
+-- AND title LIKE '_T%'
+
+--- WHERE challenge 6
+
+-- SELECT COUNT(*)
+-- FROM film
+-- WHERE description LIKE '%Documentary%'
+
+
+--- WHERE challenge 6
+
+-- SELECT COUNT(*)
+-- FROM customer
+-- WHERE first_name LIKE '___' AND (last_name LIKE '%X' OR last_name LIKE '%Y')
 
 
 
 
+--- Today's challenge ---
+
+--- Challenge 1
+
+-- SELECT 
+-- COUNT(*) AS no_of_movies
+-- FROM film
+-- WHERE (title LIKE 'A%' OR title LIKE '%R') AND (description LIKE '%Saga%')
+
+--- Challenge 2
+
+-- SELECT 
+-- first_name, last_name
+-- FROM customer
+-- WHERE (first_name ILIKE '_a%' AND first_name ILIKE '%er%')
+-- ORDER BY last_name DESC
+
+--- Challenge 3
+
+-- SELECT 
+-- COUNT(*)
+-- FROM payment 
+-- WHERE (payment_date BETWEEN '2020-05-01' AND '2020-05-02') AND (amount = 0 OR amount BETWEEN 3.99 AND 7.99)
+
+
+
+
+---------- Basics Grouping ----------
+
+/* Aggregation Function 
+
+Aggregate values in multiple rows to one value
+
+Functions -
+
+SUM
+AVG
+MIN
+MAX
+COUNT
+
+*/
+
+-- SELECT 
+-- SUM(amount),
+-- ROUND(AVG(amount), 2)
+-- FROM payment
+
+
+--- Aggregate Challenge ---
+
+-- SELECT 
+-- MIN(replacement_cost),
+-- MAX(replacement_cost),
+-- ROUND(AVG(replacement_cost),2) AS AVG,
+-- SUM(replacement_cost)
+-- FROM film
+
+
+
+/* Grouping Data
+
+Used to GROUP aggregations BY specific columns
+
+*/
+
+
+-- SELECT 
+-- customer_id,
+-- SUM(amount),
+-- MAX(amount)
+-- FROM payment
+-- GROUP BY customer_id
+-- ORDER BY SUM(amount)
+
+
+---- Grouping Challenge 1 
+
+-- Query 1
+
+-- SELECT
+-- staff_id,
+-- COUNT(amount) AS number_of_payments,
+-- SUM(amount) AS total_payment_amount
+-- FROM payment
+-- GROUP BY staff_id
+
+
+
+-- Query 1
+
+-- SELECT
+-- staff_id,
+-- COUNT(amount) AS number_of_payments,
+-- SUM(amount) AS total_payment_amount
+-- FROM payment
+-- WHERE amount != 0
+-- GROUP BY staff_id
+
+
+--- Group BY Multiple Columns
+
+-- SELECT 
+-- staff_id,
+-- customer_id,
+-- SUM(amount),
+-- COUNT(*)
+-- FROM payment
+-- GROUP BY staff_id, customer_id
+-- ORDER BY COUNT(*) DESC
+
+
+--- Challenge : Group BY Multiple Columns 
+
+--- Query 1
+
+-- SELECT
+-- staff_id,
+-- DATE(payment_date),
+-- SUM(amount)
+-- FROM payment
+-- GROUP BY staff_id, DATE(payment_date)
+-- ORDER BY SUM(amount) DESC
+
+
+-- Query 2
+
+-- SELECT 
+-- staff_id,
+-- DATE(payment_date),
+-- COUNT(*),
+-- SUM(amount)
+-- FROM payment
+-- WHERE amount != 0
+-- GROUP BY staff_id, DATE(payment_date)
+-- ORDER BY COUNT(*) DESC
+
+
+
+--- Having Clause --
+
+-- Used to FILTER Groupings BY aggregations
+
+-- SELECT 
+-- customer_id,
+-- SUM(amount)
+-- FROM payment
+-- GROUP BY customer_id
+-- HAVING SUM(amount) > 150
+
+
+--- Challenging Challenge - Video 60 (try at end again)
+
+-- SELECT 
+-- customer_id,
+-- DATE(payment_date),
+-- ROUND(AVG(amount),2) as avgAmount,
+-- COUNT(*)
+-- FROM payment
+-- WHERE payment_date between '2020-04-28' AND '2020-05-01'
+-- GROUP BY customer_id, DATE(payment_date)
+-- HAVING COUNT(*) > 1
+-- ORDER BY 3 DESC
+
+
+----------------------- String Functions -------------------------------
+
+-- SELECT 
+-- UPPER(email) AS email_upper,
+-- LOWER(email) AS email_lower,
+-- email,
+-- LENGTH(email)
+-- FROM customer
+-- WHERE LENGTH(email) < 30
+
+
+
+---- Challenge 1 ---
+
+-- SELECT
+-- LOWER(first_name),
+-- LOWER(last_name),
+-- LOWER(email)
+-- FROM customer
+-- WHERE (LENGTH(first_name) > 10) OR (LENGTH(last_name) > 10)
+
+
+
+
+------------- Left and Right functions ----------------
+
+-- SELECT 
+-- LEFT(first_name, 2),
+-- first_name,
+-- RIGHT(last_name, 2),
+-- --- Nesting the functions to get any char for the name
+-- RIGHT(LEFT(first_name, 3),1) --- Gets us R
+-- last_name
+-- FROM customer
+
+
+---- Challenge 2 ----
+
+
+-- SELECT 
+-- RIGHT(email, 5)
+-- FROM customer
+
+-- SELECT
+-- LEFT(RIGHT(email, 4), 1)
+-- FROM customer
+
+
+------ Concanate -------
+
+-- SELECT
+-- LEFT(first_name, 1) || '.' || LEFT(last_name,1) || '.' AS initials,
+-- first_name,
+-- last_name
+-- FROM customer
+
+
+----SELECT
+-- LEFT(first_name, 1) || '.' || LEFT(last_name,1) || '.' AS initials,
+-- first_name,
+-- last_name
+-- FROM customer
+
+-------- Challenge 3 -------
+
+-- SELECT
+-- LEFT(email, 1) || '***' || RIGHT(email, 19) AS anonymized_email
+-- FROM 
+-- customer
+
+
+----- Position ----
+
+-- SELECT 
+-- LEFT(email, POSITION('@' IN email),
+-- email
+-- FROM customer
+
+
+---- Challenge -----
+
+-- SELECT
+-- last_name || ', ' || LEFT(email,POSITION('.' IN email) - 1)
+-- FROM cusSELECT
+-- last_name || ', ' || LEFT(email,POSITION('.' IN email) - 1)
+-- FROM customertomer
+
+
+------------- Substring Function ---------------------
+--- Used to Extract a SUBSTRING from a string
+
+
+-- SELECT
+-- SUBSTRING (email from POSITION('.' IN email) + 1 for POSITION('@' IN email) - POSITION('.' IN email) -1)
+-- FROM customer
+
+
+
+----- Challenge 4
+
+-- SELECT
+-- LEFT(email, 1) || '***' || SUBSTRING(email from POSITION('.' IN email) for 2) 
+-- || '***' || SUBSTRING(email from POSITION('@' IN email)) 
+-- FROM customer
+
+
+-- SELECT
+-- '***' || SUBSTRING(email from POSITION('.' IN email) - 1 for 3) || '***' || RIGHT(email,19)
+-- FROM customer
+
+
+
+---- Extract -----
+
+-- Used to EXTRACT parts of timestamps/date
+
+/*
+	Date Time Types
+
+	date - Just Date without Time - '2022-11-28'
+	time (with/without timezone) - just time without date - '01:02:03:.678'
+	timestamp (with/without time zone) - date and time - '2022-11-28 01:02:03.678+02'
+	intervals - time interval - '01:02:03.678'
+
+*/
+
+-- Extract (field from date/time/interval)
+
+
+-- SELECT 
+-- EXTRACT (month from rental_date),
+-- COUNT(*)
+-- FROM rental
+-- GROUP BY EXTRACT (month from rental_date)
+-- ORDER BY COUNT(*) DESC
+
+
+
+---- Challenge 5
+
+
+-- SELECT
+-- EXTRACT (month from payment_date),
+-- SUM(amount)
+-- FROM payment
+-- GROUP BY EXTRACT (month from payment_date)
+-- ORDER BY SUM(amount) DESC
+
+-- SELECT
+-- EXTRACT(dow from payment_date),
+-- SUM(amount)
+-- FROM payment
+-- GROUP BY EXTRACT(dow from payment_date)
+-- ORDER BY SUM(amount) DESC
+
+
+-- SELECT
+-- EXTRACT (week from payment_date),
+-- SUM(amount),
+-- customer_id
+-- FROM payment
+-- GROUP BY customer_id, EXTRACT (week from payment_date)
+-- ORDER BY SUM(amount) DESC
+
+
+----- TO_CHAR
+
+--- Used to get custom formats timestamps/date/numbers
+
+-- Syntax -- TO_CHAR (date/time/interval, format)
+-- For More Formatting - https://www.postgresql.org/docs/current/functions-formatting.html
+
+-- SELECT 
+-- *,
+-- EXTRACT (month from payment_date),
+-- TO_CHAR(payment_date, 'Day')
+-- FROM payment
+
+
+---- Challenge 6 
+
+ -- SELECT
+ -- SUM(amount) as total_amount,
+ -- TO_CHAR(payment_date, 'Day, dd/mm/yyyy')
+ -- FROM payment
+ -- GROUP BY TO_CHAR(payment_date, 'Day, dd/mm/yyyy')
+ -- ORDER BY total_amount 
+
+
+-- SELECT
+-- SUM(amount) as total_amount,
+-- TO_CHAR(payment_date, 'MON,yyyy')
+-- FROM payment
+-- GROUP BY TO_CHAR(payment_date, 'MON,yyyy')
+
+-- SELECT
+-- SUM(amount) as total_amount,
+-- TO_CHAR(payment_date, 'Day, HH12:MI')
+-- FROM payment
+-- GROUP BY TO_CHAR(payment_date, 'Day, HH12:MI')
+
+
+
+---- Intervals and Timestamps 
+
+
+-- SELECT
+-- CURRENT_TIMESTAMP,
+-- CURRENT_TIMESTAMP - rental_date
+-- FROM rental
+
+
+-- SELECT
+-- CURRENT_TIMESTAMP,
+-- EXTRACT(day from return_date - rental_date) * 24 + EXTRACT(hour from return_date - rental_date) || 'hour'
+-- FROM rental
+
+
+---- Challenge 7
+
+-- SELECT 
+-- return_date - rental_date as duration
+-- FROM rental
+-- WHERE customer_id = 35
+
+
+-- SELECT 
+-- customer_id,
+-- AVG(return_date - rental_date) as duration
+-- FROM rental
+-- GROUP BY customer_id
+-- ORDER BY duration DESC
+
+
+---- Mathematical Functions and Operators
+
+-- SELECT
+-- film_id,
+-- rental_rate as old_rental_rate,
+-- CEILING(rental_rate * 1.4) - 0.01 as new_rental_rate
+-- FROM film
+
+
+
+--- Challenge 8 
+
+-- SELECT 
+-- film_id,
+-- ROUND((rental_rate / replacement_cost) * 100, 2) as percentage
+-- FROM film	
+-- WHERE ROUND((rental_rate / replacement_cost) * 100, 2) < 4
+
+
+-- SELECT
+-- rental_date,
+-- COALESCE(CAST(return_date AS VARCHAR), 'Not returned')
+-- FROM rental
+-- ORDER BY rental_date DESC
+
+
+
+----- Joins 
+
+-- Combine information from multiple tables in one query.
+
+/*
+Types of join -
+1) INNER JOIN
+2) OUTER JOIN
+3) LEFT JOIN
+4) RIGHT JOIN
+*/
+
+
+-- Inner JOIN --
+
+/*
+1) Always need a common column / reference
+2) INNER JOIN: Only rows where reference column value in both tables.
+3) Order of tables (A and B / B and A) does not matter.
+4) Repeated values in either table will also be repeated.
+*/
+
+
+-- SELECT payment.*, first_name, last_name
+-- FROM payment
+-- INNER JOIN customer
+-- ON payment.customer_id = customer.customer_id
+
+
+
+---- Full Outer JOIN ----
+
+-- On the tickets tables
+
+
+---- LEFT Outer Join ----
+
+-- On tickets tables
+
+---- RIGHT OUTER JOIN ---
+
+-- On tickets tables
+
+
+
+----- Challenge ---
+
+-- SELECT first_name, last_name, phone, district  FROM customer
+-- LEFT JOIN address 
+-- ON customer.address_id = address.address_id
+-- WHERE district = 'Texas'
+
+-- SELECT *  FROM address
+-- LEFT JOIN customer  
+-- ON customer.address_id = address.address_id
+-- WHERE customer.customer_id is null
+
+
+-- SELECT first_name, last_name, email, country FROM customer c
+-- LEFT JOIN 
+-- 	address a ON a.address_id = c.address_id
+-- LEFT JOIN 
+-- 	city ci ON ci.city_id = a.city_id
+-- LEFT JOIN 
+-- 	country co ON co.country_id = ci.country_id
+-- WHERE country = 'Brazil'
+
+
+
+----- Union ------
+
+-- Unlike JOINS which combined columns. Unions help to combine rows together.
+-- Combining multiple select statements into 1 final output.
+
+/*
+SYNTAX - 
+
+SELECT first_name, sales FROM vancouver
+UNION 
+SELECT first_name, sales FROM delhi
+*/
+
+
+/*
+Things to NOTE down.
+
+1) Columns are matched by the order (not by the column names, even their are different column names they will match by order)
+2) Name of the column if they are different, then the name will be used from the first column.
+3) Datatypes of both column should also match.
+4) Number of columns should also match.
+5) If there are any duplicates they will be decopuled (meaning : in output there only be one value)
+6) If even duplicates needs to shown, UNION ALL can be used.
+
+*/
+
+
+
+-- SELECT first_name, 'actor' as origin FROM actor
+-- UNION ALL
+-- SELECT first_name, 'customer' FROM customer
+-- UNION ALL	
+-- SELECT first_name, 'staff' FROM staff
+-- ORDER BY 2 DESC
+
+
+
+------ Subqueries in WHERE --------
+
+-- SELECT * FROM payment
+-- WHERE amount > (SELECT AVG(AMOUNT) FROM payment)
+
+
+-- SELECT 
+-- film_id,
+-- COUNT(*)
+-- FROM inventory
+-- WHERE store_id = 2
+-- GROUP BY film_id
+-- HAVING COUNT(*) > 3
+
+
+----- My Solution ----
+
+/*Question : Select all of the films where the length is longer than the average of all films */
+
+-- SELECT i.film_id, title 
+-- FROM film f
+-- INNER JOIN 
+-- 	(SELECT 
+-- film_id,
+-- COUNT(*)
+-- FROM inventory
+-- WHERE store_id = 2
+-- GROUP BY film_id
+-- HAVING COUNT(*) > 3
+-- ) i ON i.film_id = f.film_id
+
+
+
+---- Instructor Solution (Better) ----
+
+-- SELECT * FROM film
+-- WHERE film_id IN 
+-- (
+-- SELECT 
+-- film_id
+-- FROM inventory
+-- WHERE store_id = 2
+-- GROUP BY film_id
+-- HAVING COUNT(*) > 3
+-- )
+
+
+---- More Challenges subqueries ---
+
+-- SELECT first_name, last_name FROM customer
+-- WHERE customer_id IN (SELECT customer_id 
+-- FROM payment
+-- WHERE DATE(payment_date) = '2020-01-25' 
+-- )
+
+
+
+-- SELECT first_name, email FROM customer
+-- WHERE customer_id IN (
+-- SELECT customer_id 
+-- FROM payment
+-- GROUP BY customer_id
+-- HAVING SUM(amount) > 30
+-- )
+
+
+---- My query (WRONG)
+
+-- SELECT customer_id,first_name, last_name
+-- FROM customer
+-- LEFT JOIN 
+-- 	address ON address.address_id = customer.address_id
+-- WHERE district = 'California' AND customer_id IN (SELECT 
+-- customer_id
+-- FROM payment
+-- GROUP BY customer_id
+-- HAVING SUM(amount) > 100)
+
+
+
+------- Instructor Query Correct Query for Above
+
+-- SELECT first_name, email FROM customer
+-- WHERE customer_id IN (
+-- SELECT customer_id 
+-- FROM payment
+-- GROUP BY customer_id
+-- HAVING SUM(amount) > 30
+-- )
+-- AND customer_id IN (
+-- SELECT customer_id
+-- FROM customer
+-- INNER JOIN 
+-- 	address ON address.address_id = customer.address_id
+-- WHERE district = 'California'
+-- )
+
+
+
+---- Subqueries in FROM ---- 
+-- SELECT AVG(total_amount) as avg_lifetime_spend
+-- FROM 
+-- (
+-- 	SELECT customer_id, SUM(amount) as total_amount FROM payment
+-- 	GROUP BY customer_id
+-- ) as subquery
+
+
+
+--- Challenge ---
+
+-- SELECT ROUND(AVG(daily_amount), 2)
+-- FROM (
+-- 	SELECT SUM(amount) as daily_amount
+-- 	FROM payment
+-- 	GROUP BY DATE(payment_date)
+-- ) subquery
+
+
+---- Subqueires in Select -------
+
+
+-- SELECT 
+-- *, (SELECT ROUND(AVG(amount), 2) FROM payment)
+-- FROM payment
+
+
+-- Challenge
+
+-- SELECT *, 
+-- (
+-- 	SELECT MAX(amount)
+-- 	FROM payment
+-- ) - amount
+-- FROM payment
+
+
+--- Corellated subqueries in WHERE
+
+-- Co-related Subqueries gets evaluated for every single row.
+-- Subquery does not work independently
+
+
+-- SELECT * FROM payment el1
+-- WHERE amount = (
+-- 	SELECT MAX(amount) FROM payment el2
+-- 	WHERE el1.customer_id = el2.customer_id
+-- )
+
+
+-- SELECT title, film_id, replacement_cost, rating
+-- FROM film m1
+-- WHERE replacement_cost = (
+-- 	SELECT MIN(replacement_cost) 
+-- 	FROM film m2
+-- 	WHERE m2.rating = m1.rating
+-- ) 
+
+
+-- SELECT title, film_id, rating, length
+-- FROM film m1
+-- WHERE length = (
+-- 	SELECT  MAX(length) 
+-- 	FROM film m2
+-- 	WHERE m2.rating = m1.rating
+-- ) 
+
+
+
+---- Corelated Subquery in SELECT ---
+
+-- SELECT *, (
+-- 	SELECT MAX(amount) 
+-- 	FROM payment p2
+-- 	WHERE p1.customer_id = p2.customer_id
+-- )
+-- FROM payment p1
+-- ORDER BY customer_id
+
+
+
+--- Challenge ---
+
+-- SELECT *, (
+-- 	SELECT SUM(amount)
+-- 	FROM payment p2
+-- 	WHERE p1.customer_id = p2.customer_id
+-- ), (
+-- 	SELECT COUNT(*)
+-- 	FROM payment p3
+-- 	WHERE p1.customer_id = p3.customer_id
+-- )
+-- FROM payment p1
+-- ORDER BY customer_id
+
+
+
+-- SELECT title, film_id, replacement_cost, rating, (
+-- 	SELECT AVG(replacement_cost) 
+-- 	FROM film m3
+-- 	WHERE m1.rating = m3.rating
+-- )
+-- FROM film m1
+-- WHERE replacement_cost = (
+-- 	SELECT MAX(replacement_cost) 
+-- 	FROM film m2
+-- 	WHERE m2.rating = m1.rating
+-- ) 
+
+
+
+SELECT first_name, payment_id, amount
+FROM payment p
+INNER JOIN 
+	customer c ON c.customer_id = p.customer_id
+WHERE amount =  (
+	  SELECT MAX(amount)
+	  FROM payment p1
+	  WHERE p.customer_id = p1.customer_id
+	)
 
 
 
