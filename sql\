@@ -1,0 +1,177 @@
+--- CASE WHEN
+
+-- SELECT 
+-- TO_CHAR(book_date, 'Dy'),
+-- TO_CHAR(book_date, 'Mon'),
+-- CASE
+-- WHEN TO_CHAR(book_date, 'Dy') = 'Mon' THEN 'Monday Special'
+-- WHEN TO_CHAR(book_date, 'Mon') = 'Jul' THEN 'July Special'
+-- ELSE 'no special'
+-- END
+-- FROM bookings
+
+-- More Hands ON
+
+-- SELECT
+-- COUNT(*),
+-- CASE
+-- WHEN actual_departure - scheduled_departure is null THEN 'no departure time'
+-- WHEN actual_departure - scheduled_departure < '00:05' THEN 'on time'
+-- WHEN actual_departure - scheduled_departure < '01:00' THEN 'little delayed'
+-- ELSE 'Very Late' 
+-- END as late
+-- FROM flights
+-- GROUP BY late
+
+
+-- Challenge 1
+
+-- SELECT
+-- COUNT(*),
+-- CASE
+-- WHEN amount < 20000 THEN 'Low price ticket'
+-- WHEN amount >= 20000 AND amount < 150000 THEN 'Mid price ticket'
+-- WHEN amount > 150000 THEN 'High price ticket'
+-- END as total_amount
+-- FROM ticket_flights
+-- GROUP BY total_amount
+
+
+
+---- COALESCE
+
+-- Returns first value of a list of values which is not null.
+-- SYNTAX = COALESCE(actual_arrival, schedule_arrival)
+
+-- SELECT
+-- COALESCE(actual_arrival - scheduled_arrival, '00:00')
+-- FROM 
+-- flights
+
+
+-- OR if you want either values i.e if actual_arrival is null then replace it with scheduled_arrival value
+-- EX: COALESCE(actual_arrival, schedule_arrival)
+
+
+----- CAST
+
+-- Changes the data type of a value
+-- SYNTAX - CAST(value/column AS data type)
+
+-- SELECT
+-- COALESCE(CAST(actual_arrival - scheduled_arrival AS VARCHAR), 'not arrived')
+-- FROM 
+-- flights
+
+
+
+
+---- FULL OUTER JOIN ----
+
+
+-- SELECT * FROM boarding_passes b
+-- FULL OUTER JOIN tickets	t
+-- ON b.ticket_no = t.ticket_no
+-- WHERE b.boarding_no is null
+
+
+
+---- LEFT OUTER JOIN ----
+
+
+-- SELECT * FROM aircrafts_data
+-- LEFT JOIN flights 
+-- ON aircrafts_data.aircraft_code = flights.aircraft_code
+-- WHERE flights.flight_id is null
+
+
+
+---- Challenge ----
+
+-- SELECT 
+-- boarding_passes.seat_no,
+-- COUNT(boarding_passes.seat_no)
+-- from seats
+-- LEFT JOIN boarding_passes
+-- ON seats.seat_no = boarding_passes.seat_no
+-- GROUP BY boarding_passes.seat_no 
+-- ORDER BY COUNT(boarding_passes.seat_no) DESC
+
+
+
+-- SELECT 
+-- RIGHT(boarding_passes.seat_no, 1),
+-- COUNT(boarding_passes.seat_no)
+-- from boarding_passes
+-- LEFT JOIN seats
+-- ON seats.seat_no = boarding_passes.seat_no
+-- GROUP BY RIGHT(boarding_passes.seat_no, 1) 
+-- ORDER BY COUNT(boarding_passes.seat_no) DESC
+
+
+
+------ RIGHT OUTER JOIN ----
+
+-- SELECT * FROM flights f
+-- RIGHT JOIN aircrafts_data a
+-- ON a.aircraft_code = f.aircraft_code
+-- WHERE f.aircraft_code is null
+
+---- JOIN on multiple conditions ----
+
+-- SELECT seat_no,
+-- ROUND(AVG(amount),2) from boarding_passes
+-- LEFT JOIN ticket_flights
+-- ON boarding_passes.ticket_no = ticket_flights.ticket_no
+-- AND boarding_passes.flight_id = ticket_flights.flight_id
+-- GROUP BY seat_no
+-- ORDER BY ROUND(AVG(amount),2) DESC
+
+
+-- SELECT
+--     s.fare_conditions AS "Fare Conditions",
+--     COUNT(*) AS "Count"
+-- FROM
+--     boarding_passes bp
+-- INNER JOIN
+--     flights f ON bp.flight_id = f.flight_id
+-- INNER JOIN
+--     seats s ON f.aircraft_code = s.aircraft_code AND bp.seat_no = s.seat_no
+-- GROUP BY
+--     s.fare_conditions
+-- ORDER BY 2 DESC;
+
+
+
+---- Join Multiple Tables Practise ----
+
+
+-- SELECT tickets.ticket_no, passenger_name, scheduled_departure FROM tickets t
+-- INNER JOIN ticket_flights
+-- ON tickets.ticket_no = ticket_flights.ticket_no
+-- INNER JOIN flights 
+-- ON flights.flight_id = ticket_flights.flight_id 
+
+
+
+---- More Challenges on JOIN ----
+
+-- SELECT 
+-- COUNT(*),
+-- fare_conditions
+-- FROM bookings b
+-- LEFT JOIN 
+-- 	tickets t ON t.book_ref = b.book_ref
+-- LEFT JOIN 
+-- 	ticket_flights tf ON tf.ticket_no = t.ticket_no
+-- WHERE passenger_name = 'ALEKSANDR IVANOV'
+-- GROUP BY fare_conditions
+-- ORDER BY SUM(total_amount) DESC
+-- SELECT * FROM ticket_flights
+
+
+
+
+
+
+
